@@ -4,7 +4,7 @@ const os             = require('os')
 const path           = require('path')
 
 const ConfigManager  = require('./configmanager')
-const { DistroAPI }  = require('./distromanager')
+const DistroManager  = require('./distromanager')
 const LangLoader     = require('./langloader')
 const { LoggerUtil } = require('@blockwarsmc/helios-core')
 // eslint-disable-next-line no-unused-vars
@@ -17,12 +17,11 @@ ConfigManager.load()
 
 // Yuck!
 // TODO Fix this
-DistroAPI['commonDir'] = ConfigManager.getCommonDirectory()
-DistroAPI['instanceDir'] = ConfigManager.getInstanceDirectory()
+DistroManager.DistroAPI['commonDir'] = ConfigManager.getCommonDirectory()
+DistroManager.DistroAPI['instanceDir'] = ConfigManager.getInstanceDirectory()
 
 // Refresh the DistroAPI now that ConfigManager is loaded with the correct branch setting
-const { refreshDistributionAPI } = require('./distromanager')
-refreshDistributionAPI()
+DistroManager.refreshDistributionAPI()
 
 // Load Strings
 LangLoader.setupLanguage()
@@ -44,7 +43,7 @@ function onDistroLoad(data){
 }
 
 // Ensure Distribution is downloaded and cached.
-DistroAPI.getDistribution()
+DistroManager.DistroAPI.getDistribution()
     .then(heliosDistro => {
         logger.info('Loaded distribution index.')
 
