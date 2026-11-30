@@ -522,7 +522,13 @@ class ProcessBuilder {
                             val = ConfigManager.getGameHeight()
                             break
                         case 'natives_directory':
-                            val = args[i].replace(argDiscovery, tempNativePath)
+                            // 26.3+ points java.library.path at "${natives_directory}/java", but the natives
+                            // are extracted straight into tempNativePath, so keep the library path there.
+                            if(args[i].startsWith('-Djava.library.path=')) {
+                                val = '-Djava.library.path=' + tempNativePath
+                            } else {
+                                val = args[i].replace(argDiscovery, tempNativePath)
+                            }
                             break
                         case 'launcher_name':
                             val = args[i].replace(argDiscovery, 'Helios-Launcher')
